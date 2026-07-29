@@ -287,7 +287,7 @@ public class Internal {
                 if (tf != null && tf.getVisible() && tf.isFocused()) {
                     java.lang.reflect.Method setText = searchField.getClass().getMethod("setText", String.class);
                     java.lang.reflect.Method onTextChange = searchField.getClass().getMethod("onTextChange", String.class);
-                    String newText = tf.getText() + text;
+                    String newText = ((String) searchField.getClass().getMethod("text").invoke(searchField)) + text;
                     setText.invoke(searchField, newText);
                     onTextChange.invoke(searchField, newText);
                     LOG.info("Wrote '{}' to NEI search field (triggered search)", text);
