@@ -12,7 +12,7 @@ tasks.named<JavaCompile>("compileJava") {
 val modId = "fullscreenime"
 val modName = "FullScreenIME"
 val modGroup = "com.fullscreenime"
-val modVersion = "1.0.0"
+val modVersion = "1.0.3"
 
 val mixinSpec by extra { "io.github.legacymoddingmc:unimixins:0.1.13:dev" }
 
