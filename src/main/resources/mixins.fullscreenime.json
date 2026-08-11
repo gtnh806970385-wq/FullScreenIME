@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.fullscreenime.mixins",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "mixins.fullscreenime.refmap.json",
+  "mixins": [
+  ],
+  "client": [
+    "MixinGuiScreen",
+    "MixinGuiTextField",
+    "MixinMinecraft",
+    "MixinChatAllowedCharacters"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
