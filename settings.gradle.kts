@@ -1,8 +1,12 @@
 pluginManagement {
     repositories {
-        flatDir {
-            dirs("C:/Users/Admin/.gradle/caches/modules-2/files-2.1/com.gtnewhorizons.retrofuturagradle/com.gtnewhorizons.retrofuturagradle.gradle.plugin/2.0.2/c7e6f1abda8bba025971083c9e50309b1021b772")
+        maven {
+            name = "GTNH Maven"
+            url = uri("https://nexus.gtnewhorizons.com/repository/public/")
         }
+        gradlePluginPortal()
+        mavenCentral()
+        mavenLocal()
     }
     resolutionStrategy {
         eachPlugin {

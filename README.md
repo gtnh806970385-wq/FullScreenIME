@@ -2,7 +2,7 @@
 
 Minecraft 1.7.10 GTNH 全屏中文输入法模组。
 
-基于 [IngameIME](https://github.com/IngameIME/IngameIME_Java) 的 Imm32 API + UiLess 模式，实现游戏内候选词渲染和中文文本注入。
+本项目是 [IngameIME-Minecraft](https://github.com/Windmill-City/IngameIME-Minecraft) 的 GTNH 分支，使用 Imm32 API + UiLess 模式实现游戏内候选词渲染和中文文本注入。上游许可与复用文件见 [第三方来源说明](THIRD_PARTY_NOTICES.md)。
 
 ## 功能
 - ✅ **默认开启**（DefaultOn=true，无需按 F6）输入法；F6 仍可手动开关
@@ -22,10 +22,9 @@ Minecraft 1.7.10 GTNH 全屏中文输入法模组。
 - RetroFuturaGradle 2.0.2
 - UniMixins 0.3.1
 
-## 核心架构：纯反射，不依赖 Mixin
+## 兼容实现
 
-GTNH 的 mixin 环境 (GTNHMixins + UniMixins) 不加载本模组的 `mixins.fullscreenime.json`，
-因此全部功能使用**纯反射**实现，不依赖 Mixin 注入。
+文本控件兼容逻辑使用反射，并包含 MCP/SRG 字段名回退。本项目也在 JAR manifest 中声明 `mixins.fullscreenime.json`，部分钩子依赖 GTNH 的 UniMixins 环境；不同整合包版本的 mixin 加载情况可能不同。
 
 ### 提交文本注入 — 三层递进
 1. 直接反射写入聚焦的 `GuiTextField`（聊天/创造/AE2/铁砧/告示牌…）及
@@ -45,16 +44,33 @@ GTNH 的 mixin 环境 (GTNHMixins + UniMixins) 不加载本模组的 `mixins.ful
 
 ## 已知限制
 - 仅支持 Windows (Imm32 API)
-- Mixin 未生效（不影响功能，所有逻辑用反射实现）
+- 运行时行为取决于本机输入法、GTNH 版本和 mixin 加载配置
 - 极少数自定义文本控件（如 OpenComputers 终端、BetterQuesting 面板）无法注入，
   英文可直接输入，中文需依赖 lwjgl3ify 事件分发
 
+## 安装
+
+从 [GitHub Releases](https://github.com/gtnh806970385-wq/FullScreenIME/releases/latest) 下载稳定包 `FullScreenIME.jar`，放入客户端实例的 `mods` 目录。不要同时安装 `FullScreenIME-dev.jar` 或 `FullScreenIME-Native.jar`。
+
 ## 构建
-```batch
-set JAVA_HOME=D:\Prism\java\java-runtime-epsilon
-cd FullScreenIME-1.0.0
-gradlew.bat build --no-daemon
+
+需要 JDK 25，以及本地 GTNH 实例的 `mods` 目录（其中应有 UniMixins 和 NEI）。Gradle Wrapper 可从环境变量 `GTNH_MODS_DIR` 或参数 `-PgtnhModsDir` 读取该目录。
+
+Linux/macOS shell：
+
+```bash
+GTNH_MODS_DIR=/path/to/GTNH/.minecraft/mods ./gradlew build --no-daemon
 ```
 
+Windows PowerShell：
+
+```batch
+$env:GTNH_MODS_DIR = 'C:\path\to\GTNH\.minecraft\mods'
+.\gradlew.bat build --no-daemon
+```
+
+也可以直接传 `-PgtnhModsDir=<mods目录>`。构建产物位于 `build/libs/`。
+
 ## 许可证
-MIT License
+
+本项目基于 LGPL-2.1 的 IngameIME-Minecraft，并包含其原生绑定与 DLL；本仓库当前源码按 [LGPL-2.1](LICENSE) 发布。来源与对应文件见 [第三方来源说明](THIRD_PARTY_NOTICES.md)。

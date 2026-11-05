@@ -14,15 +14,25 @@ val modName = "FullScreenIME"
 val modGroup = "com.fullscreenime"
 val modVersion = "1.0.4"
 
+val gtnhModsDir = providers.gradleProperty("gtnhModsDir")
+    .orElse(providers.environmentVariable("GTNH_MODS_DIR"))
+    .orNull
+    ?.let { file(it) }
+    ?: throw GradleException("Set -PgtnhModsDir=<GTNH .minecraft/mods path> or GTNH_MODS_DIR.")
+val uniMixinsJar = fileTree(gtnhModsDir) {
+    include("+unimixins-all-1.7.10-*.jar")
+}.files.singleOrNull() ?: throw GradleException("No +unimixins-all-1.7.10-*.jar found in $gtnhModsDir")
+val neiJar = fileTree(gtnhModsDir) {
+    include("NotEnoughItems-*.jar")
+}.files.singleOrNull() ?: throw GradleException("No NotEnoughItems-*.jar found in $gtnhModsDir")
+
 val mixinSpec by extra { "io.github.legacymoddingmc:unimixins:0.1.13:dev" }
 
 dependencies {
     implementation(project(":FullScreenIME-Native"))
 
-    // Use UniMixins from GTNH modpack as compile dependency
-    implementation(files("D:/GTNH/GT New Horizons 2.9.0-beta-1/.minecraft/mods/+unimixins-all-1.7.10-0.3.1.jar"))
-    // Use NEI from GTNH modpack for search box integration
-    implementation(files("D:/GTNH/GT New Horizons 2.9.0-beta-1/.minecraft/mods/NotEnoughItems-2.8.101-GTNH.jar"))
+    // Compile against the versions supplied by the local GTNH instance; the game provides them at runtime.
+    compileOnly(files(uniMixinsJar, neiJar))
 
     annotationProcessor("org.ow2.asm:asm-debug-all:5.0.3")
     annotationProcessor("com.google.guava:guava:24.1.1-jre")

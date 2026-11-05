@@ -5,7 +5,7 @@
     "description": "全屏输入法 - Full-screen Chinese Input Method for Minecraft 1.7.10 GTNH\nSupports exclusive fullscreen mode, window search boxes, and candidate word display.",
     "version": "1.0.3",
     "mcversion": "1.7.10",
-    "url": "",
+    "url": "https://github.com/gtnh806970385-wq/FullScreenIME",
     "updateUrl": "",
     "authorList": ["FullScreenIME Team"],
     "credits": "Based on IngameIME by Windmill_City",
